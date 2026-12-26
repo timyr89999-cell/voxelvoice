@@ -11,7 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip mod project
-        run: unzip -o "*.zip" -d project
+        run: |
+          unzip -o "*.zip" -d project
+          sed -i 's/fg.deobf(\("de.maxhenkel.voicechat:voicechat-api:[^"]*"\))/\1/g' project/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
